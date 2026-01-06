@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="GP Alpha (Growth Prospects Investments) — Quantitative research and trading intelligence desk building institutional-grade alpha systems for Indian equity and F&O markets." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>GP Alpha — Institutional-Grade Alpha for Indian Markets</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1930;
+      --card:#101c35;
+      --text:#e8eefc;
+      --muted:#b9c6e6;
+      --line:rgba(255,255,255,.08);
+      --accent:#7aa7ff;
+      --accent2:#6ef3c5;
+      --shadow: 0 12px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(122,167,255,.18), transparent 55%),
+        radial-gradient(900px 500px at 85% 25%, rgba(110,243,197,.10), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .navin{display:flex; align-items:center; justify-content:space-between; gap:14px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 10px 25px rgba(122,167,255,.18);
+    }
+    .links{display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{color:var(--muted); font-size:14px}
+    .links a:hover{color:var(--text)}
+    .cta{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(122,167,255,.18), rgba(110,243,197,.12));
+      border:1px solid rgba(122,167,255,.25);
+      color:var(--text);
+    }
+
+    .hero{padding:64px 0 28px}
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .grid2{display:grid; grid-template-columns: 1.25fr .75fr; gap:22px; align-items:start}
+    h1{
+      margin:14px 0 10px;
+      font-size:44px; line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:17px;
+      max-width:60ch;
+    }
+    .btns{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:600;
+    }
+    .btn.primary{
+      border:1px solid rgba(110,243,197,.30);
+      background: linear-gradient(135deg, rgba(110,243,197,.22), rgba(122,167,255,.16));
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .panel{
+      border:1px solid var(--line);
+      background: rgba(16,28,53,.55);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi{display:grid; grid-template-columns: repeat(2,1fr); gap:10px}
+    .kpi .box{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:14px;
+    }
+    .kpi .num{font-weight:800; font-size:18px}
+    .kpi .lab{color:var(--muted); font-size:12.5px; margin-top:4px}
+
+    section{padding:28px 0}
+    .title{font-size:22px; margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .cards{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .card{
+      border:1px solid var(--line);
+      background: rgba(16,28,53,.55);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    .list{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+      margin-top:10px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:10px 12px;
+      border-radius:14px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .split{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .note{
+      border-left: 3px solid rgba(122,167,255,.55);
+      padding-left:12px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .footer{
+      padding:26px 0 36px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .small{font-size:12.5px; color:var(--muted)}
+
+    /* responsive */
+    @media (max-width: 960px){
+      .grid2{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .cards{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .kpi{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 520px){
+      .links{display:none}
+      .kpi{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="#top" aria-label="GP Alpha home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>GP Alpha</span>
+      </a>
+      <div class="links" aria-label="Site links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#method">Method</a>
+        <a href="#collab">Collaborate</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="#contact">Let’s talk →</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main id="top" class="wrap">
+    <div class="hero grid2">
+      <div>
+        <div class="badge">A division of <strong>Growth Prospects Investments</strong></div>
+        <h1>Institutional-grade alpha<br/>for Indian markets.</h1>
+        <p class="sub">
+          GP Alpha is a quantitative research and trading intelligence desk building
+          robust strategies and scanners across Indian equities and F&O — with a focus on
+          validation, market regimes, and disciplined risk management.
+        </p>
+
+        <div class="btns">
+          <a class="btn primary" href="#collab">Explore collaboration</a>
+          <a class="btn" href="#capabilities">See what we build</a>
+        </div>
+
+        <p class="small" style="margin-top:14px">
+          *We do not provide investment advice. We build analytics, research, and strategy infrastructure.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <div style="font-weight:800; font-size:16px;">Focus Areas</div>
+            <div class="muted" style="font-size:13px; margin-top:4px;">Quant research • strategy validation • derivatives intelligence</div>
+          </div>
+          <div class="badge" style="padding:6px 10px;">Delhi/Mumbai • Remote</div>
+        </div>
+
+        <div class="kpi" style="margin-top:14px;">
+          <div class="box">
+            <div class="num">Equities + F&O</div>
+            <div class="lab">Indian markets coverage</div>
+          </div>
+          <div class="box">
+            <div class="num">Regime-aware</div>
+            <div class="lab">Trend / mean-reversion / vol</div>
+          </div>
+          <div class="box">
+            <div class="num">Backtest-first</div>
+            <div class="lab">Drawdown & robustness checks</div>
+          </div>
+          <div class="box">
+            <div class="num">Explainable</div>
+            <div class="lab">Signal thesis & risk logic</div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:14px;">
+          Our edge is not “signals.” It’s the **system**: filters, validation, and risk protocols that survive market noise.
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities">
+      <h2 class="title">What we do</h2>
+      <p class="muted" style="margin-top:0; max-width:75ch;">
+        We research, build, and validate market systems that convert complexity into repeatable, risk-adjusted decision support.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Quant Strategy Research</h3>
+          <p>Design & iterate strategies using price action, volume, volatility, and derivatives positioning.</p>
+        </div>
+        <div class="card">
+          <h3>High-Performance Scanners</h3>
+          <p>Universe-wide scanning frameworks for equities and F&O with robust filters and alerts.</p>
+        </div>
+        <div class="card">
+          <h3>Backtesting & Validation</h3>
+          <p>Multi-year backtests, drawdown analysis, regime behavior, and robustness checks.</p>
+        </div>
+      </div>
+
+      <div class="list">
+        <div class="pill">Open Interest (OI) & IV analytics</div>
+        <div class="pill">Risk protocols (ATR / volatility-based)</div>
+        <div class="pill">Regime classification & confidence scoring</div>
+        <div class="pill">AI-assisted trade thesis & signal interpretation</div>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section id="method" class="split">
+      <div class="panel">
+        <h2 class="title">How we think</h2>
+        <p class="muted" style="margin-top:0;">
+          We treat markets as regimes. A strategy’s job is not to be “right” — it’s to be
+          **repeatable, measurable, and risk-bounded** across cycles.
+        </p>
+        <div class="list">
+          <div class="pill">Define setup + invalidation</div>
+          <div class="pill">Filter fake-outs via confirmation</div>
+          <div class="pill">Validate across regimes</div>
+          <div class="pill">Standardize risk & execution</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="title">What we build</h2>
+        <p class="muted" style="margin-top:0;">
+          Core modules you can integrate into a platform or deploy as a standalone analytics stack.
+        </p>
+        <div class="list">
+          <div class="pill">Strategy library (trend, momentum, vol)</div>
+          <div class="pill">Derivatives desk (Greeks, IV, max pain)</div>
+          <div class="pill">Portfolio overlays (risk, exposure, hedging)</div>
+          <div class="pill">Reporting & dashboards (web + alerts)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLAB -->
+    <section id="collab">
+      <h2 class="title">Collaboration</h2>
+      <p class="muted" style="margin-top:0; max-width:80ch;">
+        We collaborate with serious market participants and product teams that want institutional-style
+        trading intelligence — with transparent validation and system-level thinking.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Platforms & Fintech Apps</h3>
+          <p>Integrate GP Alpha scanners/strategies as a premium “Alpha Engine” layer.</p>
+        </div>
+        <div class="card">
+          <h3>Funds / Desks / Traders</h3>
+          <p>Research partnership, strategy validation, and analytics tooling.</p>
+        </div>
+        <div class="card">
+          <h3>Education & Communities</h3>
+          <p>Workshops, structured learning, and strategy case studies (non-advisory).</p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:14px;">
+        Preferred engagement models: licensing, revenue share, or build-to-integrate modules.
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="panel">
+      <h2 class="title">Contact</h2>
+      <p class="muted" style="margin-top:0;">
+        For partnerships, integrations, or demos, reach out:
+      </p>
+
+      <div class="list">
+        <div class="pill"><strong>Email:</strong> your-email@domain.com</div>
+        <div class="pill"><strong>LinkedIn:</strong> linkedin.com/company/your-page</div>
+      </div>
+
+      <p class="small" style="margin-top:14px;">
+        Replace the email + LinkedIn above. If you want a contact form, host on Netlify and enable Netlify Forms.
+      </p>
+    </section>
+
+    <div class="footer">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>© <span id="y"></span> GP Alpha — Growth Prospects Investments</div>
+        <div class="small">Disclaimer: Analytics and research only. Not investment advice.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="GP Alpha (Growth Prospects Investments) — Quantitative research and trading intelligence desk building institutional-grade alpha systems for Indian equity and F&O markets." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>GP Alpha — Institutional-Grade Alpha for Indian Markets</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1930;
+      --card:#101c35;
+      --text:#e8eefc;
+      --muted:#b9c6e6;
+      --line:rgba(255,255,255,.08);
+      --accent:#7aa7ff;
+      --accent2:#6ef3c5;
+      --shadow: 0 12px 40px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(122,167,255,.18), transparent 55%),
+        radial-gradient(900px 500px at 85% 25%, rgba(110,243,197,.10), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .navin{display:flex; align-items:center; justify-content:space-between; gap:14px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow:0 10px 25px rgba(122,167,255,.18);
+    }
+    .links{display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{color:var(--muted); font-size:14px}
+    .links a:hover{color:var(--text)}
+    .cta{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(122,167,255,.18), rgba(110,243,197,.12));
+      border:1px solid rgba(122,167,255,.25);
+      color:var(--text);
+    }
+
+    .hero{padding:64px 0 28px}
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .grid2{display:grid; grid-template-columns: 1.25fr .75fr; gap:22px; align-items:start}
+    h1{
+      margin:14px 0 10px;
+      font-size:44px; line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:17px;
+      max-width:60ch;
+    }
+    .btns{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 16px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:600;
+    }
+    .btn.primary{
+      border:1px solid rgba(110,243,197,.30);
+      background: linear-gradient(135deg, rgba(110,243,197,.22), rgba(122,167,255,.16));
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .panel{
+      border:1px solid var(--line);
+      background: rgba(16,28,53,.55);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi{display:grid; grid-template-columns: repeat(2,1fr); gap:10px}
+    .kpi .box{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:14px;
+    }
+    .kpi .num{font-weight:800; font-size:18px}
+    .kpi .lab{color:var(--muted); font-size:12.5px; margin-top:4px}
+
+    section{padding:28px 0}
+    .title{font-size:22px; margin:0 0 12px}
+    .muted{color:var(--muted)}
+    .cards{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .card{
+      border:1px solid var(--line);
+      background: rgba(16,28,53,.55);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    .list{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+      margin-top:10px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:10px 12px;
+      border-radius:14px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .split{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .note{
+      border-left: 3px solid rgba(122,167,255,.55);
+      padding-left:12px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .footer{
+      padding:26px 0 36px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .small{font-size:12.5px; color:var(--muted)}
+
+    /* responsive */
+    @media (max-width: 960px){
+      .grid2{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .cards{grid-template-columns:1fr}
+      .split{grid-template-columns:1fr}
+      .kpi{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 520px){
+      .links{display:none}
+      .kpi{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="#top" aria-label="GP Alpha home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>GP Alpha</span>
+      </a>
+      <div class="links" aria-label="Site links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#method">Method</a>
+        <a href="#collab">Collaborate</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="#contact">Let’s talk →</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main id="top" class="wrap">
+    <div class="hero grid2">
+      <div>
+        <div class="badge">A division of <strong>Growth Prospects Investments</strong></div>
+        <h1>Institutional-grade alpha<br/>for Indian markets.</h1>
+        <p class="sub">
+          GP Alpha is a quantitative research and trading intelligence desk building
+          robust strategies and scanners across Indian equities and F&O — with a focus on
+          validation, market regimes, and disciplined risk management.
+        </p>
+
+        <div class="btns">
+          <a class="btn primary" href="#collab">Explore collaboration</a>
+          <a class="btn" href="#capabilities">See what we build</a>
+        </div>
+
+        <p class="small" style="margin-top:14px">
+          *We do not provide investment advice. We build analytics, research, and strategy infrastructure.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <div style="font-weight:800; font-size:16px;">Focus Areas</div>
+            <div class="muted" style="font-size:13px; margin-top:4px;">Quant research • strategy validation • derivatives intelligence</div>
+          </div>
+          <div class="badge" style="padding:6px 10px;">Delhi/Mumbai • Remote</div>
+        </div>
+
+        <div class="kpi" style="margin-top:14px;">
+          <div class="box">
+            <div class="num">Equities + F&O</div>
+            <div class="lab">Indian markets coverage</div>
+          </div>
+          <div class="box">
+            <div class="num">Regime-aware</div>
+            <div class="lab">Trend / mean-reversion / vol</div>
+          </div>
+          <div class="box">
+            <div class="num">Backtest-first</div>
+            <div class="lab">Drawdown & robustness checks</div>
+          </div>
+          <div class="box">
+            <div class="num">Explainable</div>
+            <div class="lab">Signal thesis & risk logic</div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:14px;">
+          Our edge is not “signals.” It’s the **system**: filters, validation, and risk protocols that survive market noise.
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities">
+      <h2 class="title">What we do</h2>
+      <p class="muted" style="margin-top:0; max-width:75ch;">
+        We research, build, and validate market systems that convert complexity into repeatable, risk-adjusted decision support.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Quant Strategy Research</h3>
+          <p>Design & iterate strategies using price action, volume, volatility, and derivatives positioning.</p>
+        </div>
+        <div class="card">
+          <h3>High-Performance Scanners</h3>
+          <p>Universe-wide scanning frameworks for equities and F&O with robust filters and alerts.</p>
+        </div>
+        <div class="card">
+          <h3>Backtesting & Validation</h3>
+          <p>Multi-year backtests, drawdown analysis, regime behavior, and robustness checks.</p>
+        </div>
+      </div>
+
+      <div class="list">
+        <div class="pill">Open Interest (OI) & IV analytics</div>
+        <div class="pill">Risk protocols (ATR / volatility-based)</div>
+        <div class="pill">Regime classification & confidence scoring</div>
+        <div class="pill">AI-assisted trade thesis & signal interpretation</div>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section id="method" class="split">
+      <div class="panel">
+        <h2 class="title">How we think</h2>
+        <p class="muted" style="margin-top:0;">
+          We treat markets as regimes. A strategy’s job is not to be “right” — it’s to be
+          **repeatable, measurable, and risk-bounded** across cycles.
+        </p>
+        <div class="list">
+          <div class="pill">Define setup + invalidation</div>
+          <div class="pill">Filter fake-outs via confirmation</div>
+          <div class="pill">Validate across regimes</div>
+          <div class="pill">Standardize risk & execution</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="title">What we build</h2>
+        <p class="muted" style="margin-top:0;">
+          Core modules you can integrate into a platform or deploy as a standalone analytics stack.
+        </p>
+        <div class="list">
+          <div class="pill">Strategy library (trend, momentum, vol)</div>
+          <div class="pill">Derivatives desk (Greeks, IV, max pain)</div>
+          <div class="pill">Portfolio overlays (risk, exposure, hedging)</div>
+          <div class="pill">Reporting & dashboards (web + alerts)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLAB -->
+    <section id="collab">
+      <h2 class="title">Collaboration</h2>
+      <p class="muted" style="margin-top:0; max-width:80ch;">
+        We collaborate with serious market participants and product teams that want institutional-style
+        trading intelligence — with transparent validation and system-level thinking.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Platforms & Fintech Apps</h3>
+          <p>Integrate GP Alpha scanners/strategies as a premium “Alpha Engine” layer.</p>
+        </div>
+        <div class="card">
+          <h3>Funds / Desks / Traders</h3>
+          <p>Research partnership, strategy validation, and analytics tooling.</p>
+        </div>
+        <div class="card">
+          <h3>Education & Communities</h3>
+          <p>Workshops, structured learning, and strategy case studies (non-advisory).</p>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:14px;">
+        Preferred engagement models: licensing, revenue share, or build-to-integrate modules.
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="panel">
+      <h2 class="title">Contact</h2>
+      <p class="muted" style="margin-top:0;">
+        For partnerships, integrations, or demos, reach out:
+      </p>
+
+      <div class="list">
+        <div class="pill"><strong>Email:</strong> your-email@domain.com</div>
+        <div class="pill"><strong>LinkedIn:</strong> linkedin.com/company/your-page</div>
+      </div>
+
+      <p class="small" style="margin-top:14px;">
+        Replace the email + LinkedIn above. If you want a contact form, host on Netlify and enable Netlify Forms.
+      </p>
+    </section>
+
+    <div class="footer">
+      <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <div>© <span id="y"></span> GP Alpha — Growth Prospects Investments</div>
+        <div class="small">Disclaimer: Analytics and research only. Not investment advice.</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
